@@ -2,7 +2,7 @@
 /**
   ******************************************************************************
   * @file           : main.c
-  * @brief          : Main program body - Watchdog példa (PD7 LED)
+  * @brief          : Main program body
   ******************************************************************************
   * @attention
   *
@@ -44,8 +44,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-// A volatile kulcsszó kötelező, különben a fordító kioptimalizálja a várakozó ciklust!
-static volatile uint32_t counter;
+static uint32_t counter;
 static uint32_t wdt_reloads;
 /* USER CODE END PV */
 
@@ -55,7 +54,7 @@ void SystemClock_Config(void);
 
 /* USER CODE END PFP */
 
-/* Private user code --------------------------------------------------------- */
+/* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
 /* USER CODE END 0 */
@@ -90,32 +89,32 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_IWDG_Init();
-
   /* USER CODE BEGIN 2 */
   counter = 0;
   // Variable for counting watchdog recharges
   wdt_reloads = 0;
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  // Waiting for the timer to reach the selected value
+	  // Waiting for the timer reach the selected value
 	  counter++;
 	  if ( counter == 500000 )
 	  {
-		  // Switch ON the LED on PD7
-		  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_7, GPIO_PIN_SET);
+		  // switch on the LED 1
+		  HAL_GPIO_WritePin(HMI_LED_1_GPIO_Port, HMI_LED_1_Pin, GPIO_PIN_SET);
 
-		  // Waiting for the timeout (LED ON duration)
+		  // waiting for the timeout
 		  while(counter > 0)
 		  {
 			  counter--;
 		  }
 
-		  // Switch OFF the LED on PD7
-		  HAL_GPIO_WritePin(GPIOD, GPIO_PIN_7, GPIO_PIN_RESET);
+		  // switch off the LED 1
+		  HAL_GPIO_WritePin(HMI_LED_1_GPIO_Port, HMI_LED_1_Pin, GPIO_PIN_RESET);
 
 		  // Watchdog refresh
 		  HAL_IWDG_Refresh(&hiwdg);
@@ -124,7 +123,7 @@ int main(void)
 		  // Intentionally stopping the program after 5 reloads
 		  if ( wdt_reloads == 5 )
 		  {
-			  while(1); // Infinite loop: WDT receives no refresh -> resets MCU after timeout
+			  while(1);
 		  }
 	  }
     /* USER CODE END WHILE */
@@ -186,6 +185,7 @@ void SystemClock_Config(void)
 void Error_Handler(void)
 {
   /* USER CODE BEGIN Error_Handler_Debug */
+  /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
   while (1)
   {
@@ -194,9 +194,18 @@ void Error_Handler(void)
 }
 
 #ifdef  USE_FULL_ASSERT
+/**
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
+  */
 void assert_failed(uint8_t *file, uint32_t line)
 {
   /* USER CODE BEGIN 6 */
+  /* User can add his own implementation to report the file name and line number,
+     ex: printf("Wrong parameters value: file %s on line %d\r\n", file, line) */
   /* USER CODE END 6 */
 }
 #endif /* USE_FULL_ASSERT */

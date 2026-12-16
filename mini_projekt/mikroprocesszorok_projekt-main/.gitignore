@@ -1,0 +1,11 @@
+# A repó gyökeréből csak a src és docs mappát tartsuk meg.
+/*
+!/src/
+!/docs/
+!/.gitignore
+
+# A docs mappából csak ezt a három fájlt tartsuk meg.
+/docs/*
+!/docs/Pong_Projekt_Dokumentacio.docx
+!/docs/c4-model.md
+!/docs/description.md
